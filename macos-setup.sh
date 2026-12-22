@@ -1,7 +1,7 @@
 #!/bin/bash
 # Settings for the macOS that stays next to Asahi Linux on my Mac: no Spotlight
-# index, no downloaded updates, no local snapshots, empty user caches and the
-# host name. Run it as root:
+# index, no downloaded updates, no Time Machine snapshots, no hibernation file,
+# empty logs and user caches, and the host name. Run it as root:
 #
 #   curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/mschabhuettl/macos-setup/main/macos-setup.sh | sudo bash
 #
@@ -52,13 +52,22 @@ for app in /Applications/Install\ macOS*.app; do
 done
 [ "$found" = 1 ] || echo "none"
 
-step "Local snapshots"
+step "Time Machine off, local snapshots deleted"
+tmutil disable
 snapshots=$(tmutil listlocalsnapshots / | grep -c 'com\.apple' || true)
 if [ "$snapshots" -gt 0 ]; then
     tmutil deletelocalsnapshots /
 else
-    echo "none"
+    echo "no snapshots"
 fi
+
+step "No hibernation file"
+# Without it, what is open in macOS is lost when the battery runs empty during sleep.
+pmset -a hibernatemode 0
+rm -f /private/var/vm/sleepimage
+
+step "System logs"
+log erase --all
 
 step "Caches of $user"
 # macOS protects some of these folders even from root. They stay and are listed.

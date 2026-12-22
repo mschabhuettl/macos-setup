@@ -12,11 +12,14 @@ What it does, in this order:
 1. Turns Spotlight indexing off on all volumes and removes the index.
 2. Turns the automatic download and installation of updates off.
 3. Removes downloaded macOS installers from `/Applications`.
-4. Deletes the local snapshots.
-5. Empties `~/Library/Caches` of the user who started it. Folders that macOS
+4. Turns Time Machine off and deletes the local snapshots.
+5. Turns the hibernation file off and removes it. What is open in macOS is then
+   lost when the battery runs empty during sleep.
+6. Erases the system logs.
+7. Empties `~/Library/Caches` of the user who started it. Folders that macOS
    protects stay and are listed.
-6. Sets host name, local host name and computer name to `MBA-Matthias`.
-7. Flushes the DNS cache.
+8. Sets host name, local host name and computer name to `MBA-Matthias`.
+9. Flushes the DNS cache.
 
 It prints the free space before and after. Every error stops the run, and it
 can be started again.
@@ -28,5 +31,7 @@ lines of the script.
 
 - Spotlight: `sudo mdutil -a -i on`
 - Updates: System Settings, General, Software Update, Automatic Updates
+- Time Machine: `sudo tmutil enable`
+- Hibernation file: `sudo pmset -a hibernatemode 3`
 
 A macOS update can reset these settings. Then run the script again.
