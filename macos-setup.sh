@@ -1,6 +1,6 @@
 #!/bin/bash
 # Settings for the macOS that stays next to Asahi Linux on my Mac: no Spotlight
-# index, no downloaded updates, no Time Machine snapshots, no hibernation file,
+# index, no downloaded updates, no local snapshots, no hibernation file,
 # empty logs and user caches, and the host name. Run it as root:
 #
 #   curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/mschabhuettl/macos-setup/main/macos-setup.sh | sudo bash
@@ -52,8 +52,7 @@ for app in /Applications/Install\ macOS*.app; do
 done
 [ "$found" = 1 ] || echo "none"
 
-step "Time Machine off, local snapshots deleted"
-tmutil disable
+step "Local snapshots"
 snapshots=$(tmutil listlocalsnapshots / | grep -c 'com\.apple' || true)
 if [ "$snapshots" -gt 0 ]; then
     tmutil deletelocalsnapshots /

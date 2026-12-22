@@ -12,7 +12,8 @@ What it does, in this order:
 1. Turns Spotlight indexing off on all volumes and removes the index.
 2. Turns the automatic download and installation of updates off.
 3. Removes downloaded macOS installers from `/Applications`.
-4. Turns Time Machine off and deletes the local snapshots.
+4. Deletes the local snapshots. Time Machine itself is not touched: macOS
+   allows that only with Full Disk Access, and it is off unless set up.
 5. Turns the hibernation file off and removes it. What is open in macOS is then
    lost when the battery runs empty during sleep.
 6. Erases the system logs.
@@ -31,7 +32,6 @@ lines of the script.
 
 - Spotlight: `sudo mdutil -a -i on`
 - Updates: System Settings, General, Software Update, Automatic Updates
-- Time Machine: `sudo tmutil enable`
 - Hibernation file: `sudo pmset -a hibernatemode 3`
 
 A macOS update can reset these settings. Then run the script again.
